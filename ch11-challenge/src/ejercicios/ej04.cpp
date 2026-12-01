@@ -15,10 +15,9 @@ Status
 BehaviourTree::until_(std::size_t i, Context& ctx) const {
    auto const& kids{ nodes[i].children };
    if (run(kids[0], ctx) == Status::Success) {
-      // ❂❂ Corrige aquí ❂❂ (1)
-      return Status::Failure;
+      reset(kids[1], ctx.ai.memory);
+      return Status::Success;
    }
-   // ❂❂ Corrige aquí ❂❂ (2)
    (void)run(kids[1], ctx);
-   return Status::Running;
+   return run(kids[1], ctx);
 }
