@@ -14,6 +14,16 @@
 Sighting const*
 Blackboard::best_for(Vec2 me) const {
    Sighting const* best{ nullptr };
-   // ❂❂ Your code ❂❂
+   for (Sighting const& s : sightings){ //Fix: E Sighting& a Sightingconst&
+      if(!s.used()){continue;} // Fix: N return continue;
+      if(best == nullptr || s.tick > best->tick){ // Fix: F comprobar con nullptr
+         best = &s; //Fix: E best& = s en vez de best = &s
+      }
+      if(s.tick == best->tick){
+         if((me-s.where).length2()<(me-best->where).length2()){
+            best = &s;
+         }
+      }
+   }
    return best;
 }
