@@ -16,7 +16,22 @@
 namespace mine {
 
 struct Lookout {
-   // ❂❂ Your code ❂❂
+   EntityRef rec{};
+
+   void see(EntityManager const& EM, Entity& rival) {
+      rec = EM.ref(rival);
+   }
+
+   void forget(){
+      rec = EntityRef{}; //FIX LINEA NUEVA
+   }
+
+   bool still_there(EntityManager const& EM){
+      if(EM.get(rec) != nullptr){
+         return true;
+      }
+      return false;
+   }
 };
 
 } // namespace mine
