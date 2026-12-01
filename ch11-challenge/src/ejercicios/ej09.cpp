@@ -15,7 +15,7 @@ Ball*
 BallPool::alloc(Ball const& b) {
    for(int a = slots_.size() - 1; a >= 0; a--){
       std::optional<Ball>&slot = slots_[a];
-      if(!slot.has_value()) { //FIX GRAMATICA: _ en vez de .
+      if(!slot.has_value()) { //FIX S GRAMATICA: _ en vez de .
          return &slot.emplace(b);
       }
    }
@@ -30,7 +30,7 @@ BallPool::release(std::size_t i) {
 std::size_t
 BallPool::in_use() const {
    std::size_t n{};
-   for(std::optional<Ball>slot : slots_){ //FIX Referencia & mal usada
+   for(std::optional<Ball>slot : slots_){ //FIX E Referencia & mal usada
       if(slot.has_value()) n++;
    }
    return n;

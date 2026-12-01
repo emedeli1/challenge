@@ -23,7 +23,7 @@ struct Lookout {
    }
 
    void forget(){
-      rec = EntityRef{}; //FIX LINEA NUEVA
+      rec = EntityRef{}; //FIX F LINEA NUEVA
    }
 
    bool still_there(EntityManager const& EM){
