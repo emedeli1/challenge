@@ -26,7 +26,16 @@ BehaviourTree::run(std::size_t i, Context& ctx) const {
    case NodeKind::Inverter:  s = inverter(i, ctx);   break;
    case NodeKind::Repeat:    s = repeat(i, ctx);     break;
    // ❂❂ Your code ❂❂
-   case NodeKind::Check: case NodeKind::Act: break;
+case NodeKind::Check: {
+      bool ok{ QUESTIONS[n.what].holds(ctx.ai.seen) };
+      if (n.n == 1) { ok = !ok; }
+      s = ok ? Status::Success : Status::Failure;
+      break;
+   }
+   case NodeKind::Act:
+      ctx.ai.order.doing = n.text;
+      s = ACTIONS[n.what].run(ctx);
+      break;
    }
    ctx.ai.last.status[i] = s;
    ctx.ai.last.ran[i]    = true;
