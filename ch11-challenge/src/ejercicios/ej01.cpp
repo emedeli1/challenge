@@ -29,8 +29,20 @@ build_bt(std::span<BtNodeDesc const> table) {
    if (table.empty())            { return fail(Empty, 0); }
    if (table.size() > MAX_NODES) { return fail(TooManyNodes, MAX_NODES); }
    // ❂❂ Your code ❂❂ (1)
+   BehaviourTree tree {};
+   for(std::size_t i{}; i < table.size(); i += 1) {
+      BtNodeDesc const& row = table[i];
       BtNode node{ .kind = row.kind, .text = row.name, .what = row.what
                  , .n = row.n, .children = row.children };
+         for (std::uint8_t child : row.children) {             // FIX F1: Me faltaba los corchete de esta afunción. 
+            if (child >= i) { return fail(ChildNotBuilt, i); }
+         }
+         std::size_t const has{ row.children.size() };
+         if (has > MAX_CHILDREN) { return fail(TooManyChildren, i); }
+         ChildCount const need{ children_of(row.kind) };
+         if (has < need.min || has > need.max) { return fail(WrongChildren, i); }
+         if (row.kind == Repeat && row.n == 0) { return fail(ZeroRepeats, i); }
+         tree.nodes.push_back(node);           
       if (row.kind == Check) {
          if (row.what >= QUESTIONS.size()) { return fail(NoQuestion, i); }
          node.text = QUESTIONS[row.what].text;
@@ -39,5 +51,13 @@ build_bt(std::span<BtNodeDesc const> table) {
          if (row.what >= ACTIONS.size()) { return fail(NoAction, i); }
          node.text = ACTIONS[row.what].text;
       }
-   // ❂❂ Your code ❂❂ (2)
+   }
+   return tree;
 }
+
+
+ 
+      
+         
+      
+      
