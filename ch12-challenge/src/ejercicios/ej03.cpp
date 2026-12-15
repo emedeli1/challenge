@@ -13,10 +13,16 @@
 
 std::size_t
 choose(std::span<std::int32_t const> scores, std::size_t doing) {
-   std::size_t  best{ NONE };
-   std::int32_t best_score{ 0 };
-   for (std::size_t i{}; i < scores.size(); i += 1) {
-      // ❂❂ Your code ❂❂
-   }
-   return best;
+    std::size_t best{ NONE };
+    std::int32_t best_score{ 0 };
+    for (std::size_t i{}; i < scores.size(); i += 1) {
+        std::int32_t score{ scores[i] };//fix F no estaba la linea
+        if (score > 0 && i == doing) { score += HYSTERESIS; } //fix F: no estaba i==doing y fix E estaba puesto best_score en vez de score
+        if (score >= best_score) { //fix E: scores[i].scores esta mal puesto 
+            best = i; //fix E: no estaba puesto i
+            best_score = score; // fix E: mismo error de scores[i]
+        }
+        if(best_score == 0) { best = NONE; } //fix F: faltaba la linea
+    }
+    return best;
 }
