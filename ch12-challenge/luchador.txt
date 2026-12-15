@@ -1,0 +1,5 @@
+# Tu luchador: una línea con su nombre, su velocidad, P, R y cinco pesos.
+# El primer perfil que haya aquí es el tuyo.
+#
+# nombre  velocidad  P  R   pelear  disparar  centro  curarse  descansar
+Mio       2.2        5  6    100     100       100     100      100
