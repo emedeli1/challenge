@@ -14,6 +14,15 @@
 
 std::int32_t
 fatigue_after(std::int32_t fatigue, Effort effort) {
-   // ❂❂ Your code ❂❂
-   return fatigue;
+   std::int32_t change{};
+   switch (effort)
+   {
+      case Effort::Rest:   change = -40; break;
+      case Effort::Idle:   change = -2; break;
+      case Effort::Walk:   change = 5; break;
+      case Effort::Jump:   change = 50; break;
+      case Effort::Shot:   change = 100; break;
+      case Effort::Strike:   change = 200; break;
+   }
+   return std::clamp(fatigue + change, 0, FATIGUE_MAX);
 }
