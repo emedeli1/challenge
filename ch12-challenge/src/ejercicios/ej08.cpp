@@ -16,8 +16,18 @@ split_fields(std::string_view line) {
    Fields f{};
    std::size_t i{};
    while (i < line.size()) {
-      // ❂❂ Your code ❂❂
-      break;
+      while (i < line.size() && is_sep(line[i]))
+      {
+         i += 1;
+      }
+      std::size_t start{i};
+      while (i < line.size() && !is_sep(line[i]))
+      {
+         i += 1;
+      }
+      if (i == start) { break; }
+      if (f.count < MAX_FIELDS) { f.of[f.count] = line.substr(start, i - start); }
+      f.count += 1;
    }
    return f;
 }

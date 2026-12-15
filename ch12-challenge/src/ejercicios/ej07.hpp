@@ -23,9 +23,9 @@ struct NameList {
 
    // Adds a name at the end. False if it cannot be added
    [[nodiscard]] bool add(std::string_view text) {
-      if (size_ == CAPACITY) { return false; }
-      if (!names_[size_].assign(text)) { return false; }
-      size_ += 1;
+      Name name{}; // Fix F: No estaba esta linea
+      if (!name.assign(text)) { return false; }
+      names_.push_back(name); //Fix E: Cambie text a name
       return true;
    }
 
@@ -37,11 +37,10 @@ struct NameList {
       return false;
    }
 
-   [[nodiscard]] std::size_t size() const { return size_; }
+   [[nodiscard]] std::size_t size() const { return names_.size(); }
 
 private:
-   std::array<Name, CAPACITY> names_{};
-   std::size_t                size_{};
+   std::vector<Name> names_{};
 };
 
 } // namespace mine
