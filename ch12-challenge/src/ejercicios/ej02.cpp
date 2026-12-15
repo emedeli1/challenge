@@ -16,12 +16,11 @@ namespace mine {
 
 std::int32_t
 score_product(ScoreDef const& def, Percept const& p, Profile const& prof) {
-   // ❂❂ Rewrite ❂❂ the code of this function
-   std::int32_t lowest{ 100 };
-   for (Consideration const& c : def.considerations) {
-      lowest = std::min(lowest, curve_value(c.curve, input_value(c.input, p)));
+   std::int32_t score {prof.weight[static_cast<std::size_t>(def.opt)] };      // Error de incializar mal y ponerlo abajo todo E 
+   for (Consideration const& c : def.considerations){
+      score = score * curve_value(c.curve, input_value(c.input,p)) / 100;
    }
-   return prof.weight[static_cast<std::size_t>(def.opt)] * lowest / 100;
+   return score;
 }
 
 } // namespace mine
