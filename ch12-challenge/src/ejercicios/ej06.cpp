@@ -29,7 +29,9 @@ check_first(std::string_view text) {
       Fields const f{ split_fields(line) };
       if (f.count == 0 || f.of[0].starts_with('#')) { continue; }
       auto const p{ parse_profile(line) };
-      if (!p) { errors.push_back({ p.error(), line_number }); }
+      if (!p) { errors.push_back({ p.error(), line_number }); 
+      return errors;   
+   }
    }
    return errors;
 }
